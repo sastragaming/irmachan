@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Spesial Untuk Irma 💖✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara lembut -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        /* Pengaturan Font & Dasar */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fce7f3 35%, #e0f2fe 75%, #dbeafe 100%);
+            min-height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-nunito {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Animasi Melayang & Berkelap-kelip Latar Belakang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(6deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+            60% { transform: scale(1); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.7) translateY(20px); }
+            80% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes shakeTap {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.25) rotate(-8deg); }
+            50% { transform: scale(1.15) rotate(8deg); }
+            75% { transform: scale(1.2) rotate(-4deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        .animate-twinkle {
+            animation: twinkle 2.8s ease-in-out infinite;
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.6s ease-in-out infinite;
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-shake-tap {
+            animation: shakeTap 0.45s ease-out;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px -5px rgba(244, 114, 182, 0.2), 0 8px 20px -6px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Transisi Tombol Iya yang Membesar */
+        #btn-yes {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Canvas Partikel Kejutan */
+        #sparkle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Kustomisasi Scrollbar Lembut untuk Halaman Galeri */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 228, 230, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #f472b6, #60a5fa);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative text-slate-700 selection:bg-pink-200">
+
+    <!-- Canvas Kejutan Berkilauan (Full Screen Overlay) -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Dekorasi Latar Belakang: Bintang, Pita, dan Hati Melayang -->
+    <div id="bg-decorations" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Bintang-bintang berkelap-kelip -->
+        <svg class="absolute top-6 left-6 w-7 h-7 text-yellow-400 animate-twinkle" style="animation-delay: 0.2s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+        </svg>
+        <svg class="absolute top-14 right-8 w-5 h-5 text-sky-400 animate-twinkle" style="animation-delay: 1.1s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+        </svg>
+        <svg class="absolute bottom-24 left-8 w-6 h-6 text-pink-400 animate-twinkle" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+        </svg>
+        <svg class="absolute bottom-12 right-10 w-8 h-8 text-amber-300 animate-twinkle" style="animation-delay: 1.8s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+        </svg>
+
+        <!-- Pita Lucu Melayang (Pink & Biru) -->
+        <svg class="absolute top-24 left-4 w-12 h-12 text-pink-400/75 animate-float" style="animation-delay: 0.4s;" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 28c-3.5-5.5-13-13-20-9s-6 15 2 18c5.5 2 12-1.5 15.5-4.5L22 48l6 3 4-13 4 13 6-3-7.5-15.5c3.5 3 10 6.5 15.5 4.5 8-3 9-14 2-18s-16.5 3.5-20 9z"/>
+            <circle cx="32" cy="29" r="4.5" fill="#fbcfe8"/>
+        </svg>
+        <svg class="absolute bottom-32 right-4 w-12 h-12 text-sky-400/75 animate-float" style="animation-delay: 1.5s;" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 28c-3.5-5.5-13-13-20-9s-6 15 2 18c5.5 2 12-1.5 15.5-4.5L22 48l6 3 4-13 4 13 6-3-7.5-15.5c3.5 3 10 6.5 15.5 4.5 8-3 9-14 2-18s-16.5 3.5-20 9z"/>
+            <circle cx="32" cy="29" r="4.5" fill="#bae6fd"/>
+        </svg>
+
+        <!-- Hati Melayang -->
+        <svg class="absolute top-1/3 right-5 w-7 h-7 text-rose-300 animate-float" style="animation-delay: 0.9s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <svg class="absolute top-2/3 left-5 w-6 h-6 text-sky-300 animate-float" style="animation-delay: 2.1s;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <!-- KONTEN UTAMA (Mobile-First Container) -->
+    <main class="relative z-10 w-full max-w-md mx-auto min-h-[100dvh] flex flex-col justify-center items-center px-5 py-8">
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 1: PERTANYAAN UTAMA ("Mau nggak jadi pacar aku?") -->
+        <!-- ========================================================= -->
+        <section id="step-1" class="w-full glass-card rounded-3xl p-6 text-center animate-pop-in relative overflow-visible">
+            <!-- Hiasan Pita Atas Card -->
+            <div class="mx-auto -mt-12 mb-2 w-16 h-16 bg-gradient-to-tr from-pink-400 to-sky-400 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                <svg class="w-9 h-9 text-white" viewBox="0 0 64 64" fill="currentColor">
+                    <path d="M32 28c-3.5-5.5-13-13-20-9s-6 15 2 18c5.5 2 12-1.5 15.5-4.5L22 48l6 3 4-13 4 13 6-3-7.5-15.5c3.5 3 10 6.5 15.5 4.5 8-3 9-14 2-18s-16.5 3.5-20 9z"/>
+                    <circle cx="32" cy="29" r="4" fill="#fff"/>
+                </svg>
+            </div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-pink-100 to-sky-100 text-pink-600 border border-pink-200 mb-3">
+                ✨ Special Message ✨
+            </span>
+
+            <h1 class="font-pacifico text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-sky-500 mb-3 leading-relaxed">
+                Haii, Irma! 🌸
+            </h1>
+
+            <p class="text-slate-600 text-sm sm:text-base font-medium leading-relaxed mb-4">
+                Aku udah lama nyimpen perasaan ini dan hari ini aku memberanikan diri buat nanya sesuatu yang penting banget ke kamu...
+            </p>
+
+            <!-- Ilustrasi Menggemaskan (Beruang & Hati) -->
+            <div class="my-4 flex justify-center">
+                <div class="relative w-28 h-28 rounded-full bg-gradient-to-b from-pink-100 to-sky-100 flex items-center justify-center shadow-inner border-2 border-white">
+                    <span class="text-6xl animate-heartbeat" role="img" aria-label="love">🧸💖</span>
+                    <span class="absolute -top-1 -right-1 text-xl animate-bounce">🎀</span>
+                    <span class="absolute -bottom-1 -left-1 text-xl animate-pulse">⭐</span>
+                </div>
+            </div>
+
+            <h2 class="font-nunito font-extrabold text-xl sm:text-2xl text-slate-800 mb-2">
+                Mau nggak jadi pacar aku? 💖
+            </h2>
+
+            <!-- Teks Rayuan Dinamis saat tombol Tidak ditekan -->
+            <p id="persuasion-text" class="min-h-[24px] text-sm font-bold text-pink-500 mb-6 transition-all duration-300">
+                Jawab jujur dari hati ya cantik~ 🥺✨
+            </p>
+
+            <!-- Area Tombol Iya & Tidak -->
+            <div id="buttons-wrapper" class="flex flex-wrap items-center justify-center gap-4 min-h-[70px]">
+                <button id="btn-yes" onclick="handleYesClick()"
+                    class="px-7 py-3.5 rounded-2xl font-extrabold text-white text-base bg-gradient-to-r from-pink-500 via-rose-400 to-sky-400 shadow-lg shadow-pink-300/50 hover:brightness-105 active:scale-95 flex items-center justify-center gap-2 z-20">
+                    <span>Iya, Mau!</span> <span>💖</span>
+                </button>
+
+                <button id="btn-no" onclick="handleNoClick()"
+                    class="px-6 py-3.5 rounded-2xl font-bold text-slate-600 text-sm bg-white/90 border-2 border-sky-200 shadow-sm hover:bg-sky-50 active:scale-95 transition-all duration-200 z-10">
+                    Tidak 🙈
+                </button>
+            </div>
+
+            <!-- Tombol Lanjut Otomatis Muncul Setelah 5 Detik -->
+            <div id="step1-next-wrapper" class="mt-4 hidden opacity-0 transition-opacity duration-700">
+                <button id="btn-step1-next" onclick="handleYesClick()"
+                    class="w-full py-2.5 px-5 rounded-2xl font-extrabold text-xs sm:text-sm text-sky-700 bg-gradient-to-r from-sky-100 via-white to-pink-100 border border-sky-200 shadow-sm hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-1.5">
+                    <span>Buka Halaman Selanjutnya ✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 2: KETUK HATI 3 KALI                              -->
+        <!-- ========================================================= -->
+        <section id="step-2" class="hidden w-full glass-card rounded-3xl p-6 text-center animate-pop-in">
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-sky-100 text-sky-600 border border-sky-200 mb-3">
+                🎀 Yeay! Kamu Milikku 🎀
+            </span>
+
+            <h2 class="font-pacifico text-2xl sm:text-3xl text-pink-500 mb-2">
+                Makasih ya, Irma! 💖
+            </h2>
+            <p class="text-slate-600 text-sm font-medium mb-5">
+                Sekarang ketuk gambar hati di bawah ini sebanyak <strong class="text-pink-600">3 kali</strong> untuk membuka kejutan spesial kita! ✨
+            </p>
+
+            <!-- Indikator Progres 3 Ketukan -->
+            <div class="flex justify-center items-center gap-3 mb-4">
+                <span id="dot-1" class="w-4 h-4 rounded-full bg-pink-200 border-2 border-pink-300 transition-all duration-300"></span>
+                <span id="dot-2" class="w-4 h-4 rounded-full bg-pink-200 border-2 border-pink-300 transition-all duration-300"></span>
+                <span id="dot-3" class="w-4 h-4 rounded-full bg-pink-200 border-2 border-pink-300 transition-all duration-300"></span>
+            </div>
+
+            <div id="tap-counter-badge" class="inline-block px-4 py-1 rounded-full text-xs font-extrabold bg-pink-50 text-pink-600 border border-pink-200 mb-5">
+                0 / 3 Ketukan 💖
+            </div>
+
+            <!-- Tombol Hati Besar Interaktif -->
+            <div class="flex justify-center items-center my-2">
+                <button id="btn-heart-tap" onclick="handleHeartTap(event)"
+                    class="relative w-40 h-40 rounded-full flex items-center justify-center focus:outline-none active:scale-90 transition-transform duration-150">
+                    <div id="heart-glow" class="absolute inset-2 rounded-full bg-gradient-to-tr from-pink-400/30 to-sky-400/30 blur-md transition-all duration-300"></div>
+                    <svg id="big-heart-svg" class="w-32 h-32 text-rose-500 drop-shadow-xl animate-heartbeat transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
+                        <defs>
+                            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f43f5e" />
+                                <stop offset="60%" stop-color="#ec4899" />
+                                <stop offset="100%" stop-color="#38bdf8" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="absolute text-white font-extrabold text-sm tracking-wide pointer-events-none drop-shadow">
+                        Ketuk Aku!
+                    </span>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-4">Sentuh hatinya pelan-pelan penuh cinta~ 💙</p>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 3: TANGGAL JADIAN & KATA-KATA MANIS UNTUK IRMA    -->
+        <!-- ========================================================= -->
+        <section id="step-3" class="hidden w-full glass-card rounded-3xl p-6 text-center animate-pop-in relative overflow-hidden">
+            <!-- Dekorasi Pita & Bintang Atas -->
+            <div class="flex justify-center items-center gap-2 mb-3">
+                <span class="text-2xl animate-bounce">🎀</span>
+                <span class="px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-pink-500 to-sky-400 text-white shadow">
+                    Official Date 💖
+                </span>
+                <span class="text-2xl animate-bounce" style="animation-delay: 0.2s;">⭐</span>
+            </div>
+
+            <h2 class="font-pacifico text-2xl sm:text-3xl text-slate-800 mb-3">
+                Resmi Jadian! 🥳💙
+            </h2>
+
+            <!-- Kotak Tanggal Jadian Otomatis -->
+            <div class="my-4 p-4 rounded-2xl bg-gradient-to-r from-pink-50 via-white to-sky-50 border-2 border-pink-200 shadow-inner">
+                <p class="text-xs font-bold uppercase tracking-widest text-sky-500 mb-1">Tanggal Spesial Kita</p>
+                <p id="anniversary-date" class="font-nunito font-extrabold text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-sky-600">
+                    <!-- Diisi otomatis via JavaScript -->
+                </p>
+                <p id="anniversary-time" class="text-xs font-semibold text-slate-400 mt-1"></p>
+            </div>
+
+            <!-- Pesan Manis Khusus Untuk Irma -->
+            <div class="text-left bg-white/80 rounded-2xl p-4 border border-sky-100 shadow-sm space-y-2.5 text-sm text-slate-700 leading-relaxed mb-5">
+                <p class="font-bold text-pink-600">Untuk Irma tersayang, 🌸</p>
+                <p>
+                    Mulai detik ini dan tanggal ini, kamu resmi jadi bagian paling indah di hidupku. Makasih ya udah mau nerima aku dan ngasih warna pink serta biru langit yang secerah ini di hariku.
+                </p>
+                <p>
+                    Aku janji bakal selalu ada buat kamu, jagain senyum manis kamu, dan bikin kamu ngerasa dicintai setiap hari. <strong class="text-sky-600">I love you more than all the stars in the sky, Irma! ⭐💖</strong>
+                </p>
+            </div>
+
+            <!-- Tombol Lanjut ke Kejutan & Galeri -->
+            <button id="btn-next-surprise" onclick="startSurpriseTransition()"
+                class="w-full py-3.5 px-6 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-pink-500 via-rose-400 to-sky-400 shadow-lg shadow-pink-300/60 border-2 border-white hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>Lanjut ✨</span>
+            </button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 4: GALERI 6 FOTO KENANGAN (INTERAKTIF)            -->
+        <!-- ========================================================= -->
+        <section id="step-4" class="hidden w-full animate-pop-in pb-8">
+            <!-- Header Galeri -->
+            <div class="glass-card rounded-3xl p-5 text-center mb-5">
+                <div class="flex justify-center items-center gap-2 mb-1">
+                    <span class="text-xl">🎀</span>
+                    <h2 class="font-pacifico text-2xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-sky-500">
+                        Galeri Kita Berdua
+                    </h2>
+                    <span class="text-xl">⭐</span>
+                </div>
+                <p id="gallery-date-subtitle" class="text-xs font-extrabold text-pink-500 mb-1">
+                    13 Desember 2026 • Selamanya 💖
+                </p>
+                <p class="text-xs text-slate-500 font-medium">
+                    di setiap foto ini terdapat momen-momen kebahagiaan aku dan kamu sayangku! 📸✨
+                </p>
+            </div>
+
+            <!-- Grid 6 Bingkai Foto Estetik (2 Kolom di HP agar proporsional & cantik) -->
+            <div id="photo-grid" class="grid grid-cols-2 gap-3.5">
+                <!-- 6 Kartu Foto akan dirender lewat JavaScript -->
+            </div>
+
+            <!-- Tombol Ulangi Kejutan Kilauan & Pesan Penutup -->
+            <div class="mt-6 glass-card rounded-3xl p-5 text-center">
+                <p class="font-pacifico text-lg text-pink-500 mb-1">I Love You, Irma! 💙💖</p>
+                <p class="text-xs text-slate-600 mb-3.5">
+                    Semoga setiap hari kita selalu penuh bintang, cinta, dan kebahagiaan.
+                </p>
+
+                <!-- Tombol WhatsApp Langsung Chat Sastra -->
+                <a href="https://wa.me/6285338595633?text=i%20love%20you%20Sastra"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   onclick="playCuteTone('E5', '8n')"
+                   class="w-full mb-3.5 py-3 px-4 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 shadow-lg shadow-emerald-200/60 border-2 border-white hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.986L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.921-7.05A9.903 9.903 0 0 0 12.031 2zm5.821 14.274c-.245.691-1.425 1.321-1.976 1.404-.507.076-1.148.108-1.852-.116-.427-.136-.975-.317-1.676-.62-2.948-1.273-4.873-4.242-5.02-4.438-.147-.196-1.198-1.594-1.198-3.041 0-1.447.758-2.158 1.027-2.452.27-.294.588-.368.784-.368.196 0 .392.002.564.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.384-.441.515-.147.147-.3.306-.129.6.172.294.763 1.259 1.638 2.039 1.126 1.004 2.075 1.315 2.369 1.462.294.147.466.123.638-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.564.343.073.123.073.711-.172 1.402z"/>
+                    </svg>
+                    <span>Kirim Chat ke Sastra 💬💖</span>
+                </a>
+
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button onclick="triggerSparkleStorm(3500)"
+                        class="px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-pink-500 to-sky-400 shadow-md active:scale-95 transition">
+                        ✨ Tabur Kilauan Lagi!
+                    </button>
+                    <button onclick="resetExperience()"
+                        class="px-4 py-2.5 rounded-xl font-bold text-xs text-slate-600 bg-white border border-pink-200 shadow-sm active:scale-95 transition">
+                        🔄 Ulang dari Awal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Opsi Foto (Tempel Link URL atau Pilih dari Galeri HP) -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-slate-900/40 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white/95 rounded-3xl p-5 shadow-2xl border-2 border-pink-100 animate-pop-in">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="photo-modal-title" class="font-nunito font-extrabold text-base text-slate-800">
+                    Atur Foto Kenangan 📸
+                </h3>
+                <button onclick="closePhotoModal()" class="w-8 h-8 rounded-full bg-pink-50 text-pink-500 font-bold text-sm flex items-center justify-center active:scale-90">
+                    ✕
+                </button>
+            </div>
+
+            <label class="block text-xs font-bold text-slate-500 mb-1.5">
+                Masukkan Link / URL Foto:
+            </label>
+            <input type="url" id="photo-url-input" placeholder="https://contoh.com/foto-irma.jpg"
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-700 bg-sky-50/70 border border-sky-200 focus:outline-none focus:border-pink-400 mb-3" />
+
+            <div class="flex flex-col gap-2">
+                <button onclick="savePhotoUrl()"
+                    class="w-full py-2.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-pink-500 to-sky-400 shadow active:scale-95 transition">
+                    🔗 Simpan Link Foto
+                </button>
+                <button onclick="triggerGalleryUpload()"
+                    class="w-full py-2.5 rounded-xl font-bold text-xs text-pink-600 bg-pink-50 border border-pink-200 active:scale-95 transition">
+                    📱 Pilih dari Galeri HP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input File Tersembunyi untuk Ganti Foto dari Galeri HP -->
+    <input type="file" id="photo-uploader" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)">
+
+    <!-- Pemutar Lagu MP3 Tersembunyi (Autoplay & Loop dari 0:00) -->
+    <audio id="bg-music"
+        src="https://www.image2url.com/r2/default/audio/1797123747895-e26b065c-3a03-4fc9-bc61-4fee3ab35526.mp3"
+        preload="auto"
+        autoplay
+        loop
+        playsinline
+        class="hidden"></audio>
+
+    <script>
+        /* =========================================================
+           0. KONFIGURASI LINK FOTO (ISI LINK DI SINI JIKA MAU)
+           ========================================================= */
+        const PHOTO_LINKS = [
+            "https://www.image2url.com/r2/default/images/1797130797263-d5845aef-7f24-403c-895b-2ef16777316d.jpg", // Link Foto 1
+            "https://www.image2url.com/r2/default/images/1797130808388-a3eddbf4-926f-4ef2-8709-ce2be10e96c3.jpg", // Link Foto 2
+            "https://www.image2url.com/r2/default/images/1797130828003-b5b4cbab-f9e6-42fd-b824-3b1f099bbccc.jpg", // Link Foto 3
+            "https://www.image2url.com/r2/default/images/1797131228918-09cd2422-92aa-4fd6-9f93-3d55ad7e8dac.jpg", // Link Foto 4
+            "https://www.image2url.com/r2/default/images/1797131688990-37c307a0-a1e3-4753-9dec-4a02603c9e23.jpg", // Link Foto 5
+            "https://www.image2url.com/r2/default/images/1797131810791-865974c7-657a-40ea-9189-0ca6fe067fbe.jpg"  // Link Foto 6
+        ];
+
+        /* =========================================================
+           1. AUDIO LAGU MP3 OTOMATIS & EFEK SUARA LEMBUT
+           ========================================================= */
+        const bgMusic = document.getElementById('bg-music');
+        let musicStarted = false;
+
+        function startBgMusic() {
+            if (!bgMusic || musicStarted) return;
+            bgMusic.volume = 0.85;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicStarted = true;
+                }).catch(() => {
+                    // Menunggu interaksi sentuhan layar berikutnya jika diblokir browser
+                });
+            }
+        }
+
+        window.addEventListener('load', startBgMusic);
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, startBgMusic, { passive: true });
+        });
+
+        let synth = null;
+        async function playCuteTone(note = "C5", duration = "16n") {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+                    }).toDestination();
+                    synth.volume.value = -12;
+                }
+                synth.triggerAttackRelease(note, duration);
+            } catch (e) {
+                // Abaikan jika audio belum diizinkan browser
+            }
+        }
+
+        function playCelebrationChord() {
+            try {
+                if (typeof Tone === 'undefined') return;
+                playCuteTone(["C5", "E5", "G5", "B5"], "4n");
+                setTimeout(() => playCuteTone(["D5", "F#5", "A5", "D6"], "2n"), 220);
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           2. TANGGAL JADIAN OTOMATIS DALAM BAHASA INDONESIA
+           ========================================================= */
+        function setFormattedIndonesianDate() {
+            const now = new Date();
+            const optionsDate = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const formattedDate = now.toLocaleDateString('id-ID', optionsDate);
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+
+            const dateEl = document.getElementById('anniversary-date');
+            const timeEl = document.getElementById('anniversary-time');
+            const subEl = document.getElementById('gallery-date-subtitle');
+
+            if (dateEl) dateEl.textContent = formattedDate;
+            if (timeEl) timeEl.textContent = `Pukul ${hours}:${minutes} WIB • Hari Bahagia Kita`;
+            if (subEl) subEl.textContent = `${formattedDate} • Selamanya 💖`;
+        }
+        setFormattedIndonesianDate();
+
+        /* =========================================================
+           3. LOGIKA HALAMAN 1: TOMBOL "TIDAK" & TOMBOL "IYA" MEMBESAR
+           ========================================================= */
+        let noClickCount = 0;
+        let step1Timer = null;
+        const persuasionMessages = [
+            "Eits, yakin nih Irma pencet Tidak? 🥺",
+            "Kok dipencet lagi sih cantik... coba pikirin lagi dong 💕",
+            "Tombol Iya-nya mulai cemburu tuh membesar! 😆🎀",
+            "Nggak bisa nolak pesonaku kan Irma? Hihi 💙✨",
+            "Udah gede banget nih tombol Iya-nya, pencet aja yuk! 💖",
+            "Satu layar penuh buat Irma seorang! Tinggal klik Iya! 🥰🌟"
+        ];
+
+        function scheduleStep1NextButton() {
+            const wrapper = document.getElementById('step1-next-wrapper');
+            if (!wrapper) return;
+            wrapper.classList.add('hidden', 'opacity-0');
+            if (step1Timer) clearTimeout(step1Timer);
+            step1Timer = setTimeout(() => {
+                wrapper.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    wrapper.classList.remove('opacity-0');
+                });
+            }, 5000);
+        }
+
+        window.addEventListener('DOMContentLoaded', scheduleStep1NextButton);
+
+        function handleNoClick() {
+            noClickCount++;
+            playCuteTone("A3", "16n");
+
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const msgEl = document.getElementById('persuasion-text');
+
+            const msgIndex = Math.min(noClickCount - 1, persuasionMessages.length - 1);
+            msgEl.textContent = persuasionMessages[msgIndex];
+            msgEl.classList.add('scale-105');
+            setTimeout(() => msgEl.classList.remove('scale-105'), 200);
+
+            if (noClickCount >= 6) {
+                btnYes.style.position = 'fixed';
+                btnYes.style.inset = '0';
+                btnYes.style.width = '100vw';
+                btnYes.style.height = '100dvh';
+                btnYes.style.borderRadius = '0px';
+                btnYes.style.fontSize = '2.25rem';
+                btnYes.style.zIndex = '999';
+                btnYes.innerHTML = `<div class="flex flex-col items-center gap-3 animate-bounce"><span>IYA, MAU BANGET! 💖✨</span><span class="text-sm font-bold opacity-90">(Udah nggak bisa nolak lagi hihi~ 🎀)</span></div>`;
+                btnNo.style.display = 'none';
+            } else {
+                const scaleFactor = 1 + (noClickCount * 0.38);
+                const padX = 28 + (noClickCount * 14);
+                const padY = 14 + (noClickCount * 10);
+                const fontSize = 16 + (noClickCount * 4.5);
+
+                btnYes.style.padding = `${padY}px ${padX}px`;
+                btnYes.style.fontSize = `${fontSize}px`;
+                btnYes.style.transform = `scale(${Math.min(scaleFactor, 1.35)})`;
+
+                const noScale = Math.max(0.55, 1 - (noClickCount * 0.1));
+                btnNo.style.transform = `scale(${noScale})`;
+                btnNo.style.opacity = `${Math.max(0.45, 1 - noClickCount * 0.1)}`;
+            }
+        }
+
+        function handleYesClick() {
+            if (step1Timer) clearTimeout(step1Timer);
+            playCuteTone("E5", "8n");
+            const btnYes = document.getElementById('btn-yes');
+            btnYes.removeAttribute('style');
+
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            spawnBurstParticles(window.innerWidth / 2, window.innerHeight / 2, 24);
+        }
+
+        /* =========================================================
+           4. LOGIKA HALAMAN 2 & 3: KETUK HATI 3X -> TANGGAL -> LANJUT
+           ========================================================= */
+        let heartTapCount = 0;
+
+        function handleHeartTap(event) {
+            if (heartTapCount >= 3) return;
+            heartTapCount++;
+
+            const notes = ["C5", "E5", "G5"];
+            playCuteTone(notes[heartTapCount - 1], "8n");
+
+            const dot = document.getElementById(`dot-${heartTapCount}`);
+            if (dot) {
+                dot.classList.remove('bg-pink-200', 'border-pink-300');
+                dot.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-sky-400', 'border-white', 'scale-125', 'shadow');
+            }
+            document.getElementById('tap-counter-badge').textContent = `${heartTapCount} / 3 Ketukan 💖`;
+
+            const heartSvg = document.getElementById('big-heart-svg');
+            const heartGlow = document.getElementById('heart-glow');
+            heartSvg.classList.remove('animate-shake-tap');
+            void heartSvg.offsetWidth;
+            heartSvg.classList.add('animate-shake-tap');
+
+            const newScale = 1 + (heartTapCount * 0.12);
+            heartSvg.style.transform = `scale(${newScale})`;
+            heartGlow.style.transform = `scale(${newScale + 0.15})`;
+
+            const tapX = event?.clientX || window.innerWidth / 2;
+            const tapY = event?.clientY || window.innerHeight / 2;
+            spawnBurstParticles(tapX, tapY, 16);
+
+            if (heartTapCount === 3) {
+                setTimeout(() => {
+                    showAnniversaryStep();
+                }, 480);
+            }
+        }
+
+        function showAnniversaryStep() {
+            setFormattedIndonesianDate();
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+            playCelebrationChord();
+            spawnBurstParticles(window.innerWidth / 2, window.innerHeight * 0.35, 22);
+        }
+
+        function startSurpriseTransition() {
+            const btnNext = document.getElementById('btn-next-surprise');
+            if (btnNext.disabled) return;
+            btnNext.disabled = true;
+            btnNext.innerHTML = `<span>✨ Kejutan Untuk Irma... ✨</span>`;
+            btnNext.classList.add('opacity-80');
+
+            playCelebrationChord();
+            triggerSparkleStorm(3400);
+
+            setTimeout(() => {
+                btnNext.disabled = false;
+                btnNext.innerHTML = `<span>Lanjut ✨</span>`;
+                btnNext.classList.remove('opacity-80');
+                goToGallery();
+            }, 3100);
+        }
+
+        /* =========================================================
+           5. SISTEM PARTIKEL KEJUTAN BERKILAUAN (60FPS ANTI-LAG HP)
+           ========================================================= */
+        const canvas = document.getElementById('sparkle-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let particles = [];
+        let animationFrameId = null;
+        let isStormActive = false;
+        const MAX_PARTICLES = 115;
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const palette = [
+            '#f472b6', // Pink cerah
+            '#fb7185', // Rose manis
+            '#38bdf8', // Biru langit
+            '#60a5fa', // Biru cerah
+            '#facc15', // Emas berkilau
+            '#ffffff'  // Kilau putih
+        ];
+
+        const shapes = ['heart', 'star', 'ribbon', 'glitter', 'confetti'];
+
+        class Particle {
+            constructor() {
+                this.active = false;
+            }
+
+            init(x, y, mode = 'fall') {
+                this.active = true;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                this.x = x !== undefined ? x : Math.random() * w;
+                this.y = y !== undefined ? y : -20 - Math.random() * 80;
+                this.shape = shapes[Math.floor(Math.random() * shapes.length)];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.size = this.shape === 'glitter' ? (Math.random() * 5 + 4) : (Math.random() * 8 + 7);
+
+                if (mode === 'burst') {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 8.5 + 3.5;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - 2.5;
+                    this.gravity = 0.2;
+                    this.life = 1.0;
+                    this.decay = Math.random() * 0.016 + 0.012;
+                } else if (mode === 'fountain') {
+                    // Meluncur meriah dari bawah samping ke tengah atas
+                    const fromLeft = Math.random() < 0.5;
+                    this.x = fromLeft ? Math.random() * (w * 0.25) : w - Math.random() * (w * 0.25);
+                    this.y = h + 10;
+                    this.vx = fromLeft ? (Math.random() * 4.5 + 1.5) : -(Math.random() * 4.5 + 1.5);
+                    this.vy = -(Math.random() * 9 + 7.5);
+                    this.gravity = 0.22;
+                    this.life = 1.0;
+                    this.decay = 0.011;
+                } else {
+                    // Jatuh berkilauan dari atas layar
+                    this.vx = (Math.random() - 0.5) * 2.8;
+                    this.vy = Math.random() * 4 + 2.8;
+                    this.gravity = 0.04;
+                    this.life = 1.0;
+                    this.decay = 0.008;
+                }
+
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.14;
+                this.twinklePhase = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.08 + 0.04;
+            }
+
+            update() {
+                this.twinklePhase += this.wobbleSpeed;
+                this.x += this.vx + Math.sin(this.twinklePhase) * 0.7;
+                this.vy += this.gravity;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.life -= this.decay;
+
+                if (this.y > window.innerHeight + 35 || this.life <= 0) {
+                    this.active = false;
+                }
+            }
+
+            draw(ctx) {
+                const alpha = Math.max(0, Math.min(1, this.life * (0.65 + 0.35 * Math.sin(this.twinklePhase * 2))));
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = this.color;
+
+                if (this.shape === 'heart') {
+                    const s = this.size * 0.58;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.4);
+                    ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.4, s * 0.6, 0, s * 1.4);
+                    ctx.bezierCurveTo(s * 1.4, s * 0.6, s, -s * 0.4, 0, s * 0.4);
+                    ctx.fill();
+                } else if (this.shape === 'star') {
+                    this.drawStar(ctx, 0, 0, 5, this.size * 0.72, this.size * 0.32);
+                } else if (this.shape === 'ribbon') {
+                    const s = this.size * 0.65;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(-s, -s * 0.55);
+                    ctx.lineTo(-s, s * 0.55);
+                    ctx.closePath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(s, -s * 0.55);
+                    ctx.lineTo(s, s * 0.55);
+                    ctx.closePath();
+                    ctx.fill();
+                } else if (this.shape === 'confetti') {
+                    // Pita confetti berputar 3D ringan
+                    const flip = Math.cos(this.twinklePhase * 2);
+                    ctx.fillRect(-this.size * 0.5, -this.size * 0.25 * flip, this.size, this.size * 0.5 * flip);
+                } else {
+                    // Berlian kilauan 4-sudut
+                    this.drawStar(ctx, 0, 0, 4, this.size * 0.85, this.size * 0.2);
+                }
+
+                ctx.restore();
+            }
+
+            drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius) {
+                let rot = Math.PI / 2 * 3;
+                const step = Math.PI / spikes;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - outerRadius);
+                for (let i = 0; i < spikes; i++) {
+                    ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+                    rot += step;
+                    ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+                    rot += step;
+                }
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        // Pre-allocate object pool agar nol garbage collection & mulus di HP
+        for (let i = 0; i < MAX_PARTICLES; i++) {
+            particles.push(new Particle());
+        }
+
+        function acquireParticle(x, y, mode) {
+            for (let i = 0; i < MAX_PARTICLES; i++) {
+                if (!particles[i].active) {
+                    particles[i].init(x, y, mode);
+                    return;
+                }
+            }
+        }
+
+        function spawnBurstParticles(x, y, count = 24) {
+            for (let i = 0; i < count; i++) {
+                acquireParticle(x, y, 'burst');
+            }
+            startParticleLoop();
+        }
+
+        function triggerSparkleStorm(durationMs = 3200) {
+            isStormActive = true;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            // Ledakan meriah di tengah + 2 meriam air mancur kilauan dari bawah
+            spawnBurstParticles(w * 0.5, h * 0.42, 42);
+            for (let i = 0; i < 24; i++) {
+                acquireParticle(undefined, undefined, 'fountain');
+            }
+
+            const spawnInterval = setInterval(() => {
+                if (!isStormActive) {
+                    clearInterval(spawnInterval);
+                    return;
+                }
+                for (let i = 0; i < 7; i++) {
+                    acquireParticle(Math.random() * w, -15, 'fall');
+                }
+                if (Math.random() < 0.65) {
+                    acquireParticle(undefined, undefined, 'fountain');
+                }
+            }, 110);
+
+            setTimeout(() => {
+                isStormActive = false;
+                clearInterval(spawnInterval);
+            }, durationMs);
+
+            startParticleLoop();
+        }
+
+        function startParticleLoop() {
+            if (animationFrameId) return;
+            function loop() {
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                let anyActive = false;
+
+                for (let i = 0; i < MAX_PARTICLES; i++) {
+                    const p = particles[i];
+                    if (p.active) {
+                        anyActive = true;
+                        p.update();
+                        if (p.active) {
+                            p.draw(ctx);
+                        }
+                    }
+                }
+
+                if (anyActive || isStormActive) {
+                    animationFrameId = requestAnimationFrame(loop);
+                } else {
+                    animationFrameId = null;
+                }
+            }
+            animationFrameId = requestAnimationFrame(loop);
+        }
+
+        /* =========================================================
+           6. HALAMAN 4: GALERI 6 FOTO KENANGAN & FITUR LINK / UPLOAD
+           ========================================================= */
+        const photoMemories = [
+            {
+                id: 0,
+                caption: "Senyum Manismu 🌸",
+                bgFrom: "#fbcfe8",
+                bgTo: "#bae6fd",
+                emoji: "🥰",
+                customUrl: PHOTO_LINKS[0] || null
+            },
+            {
+                id: 1,
+                caption: "Hari Pertama Kita 💖",
+                bgFrom: "#bae6fd",
+                bgTo: "#fbcfe8",
+                emoji: "💑",
+                customUrl: PHOTO_LINKS[1] || null
+            },
+            {
+                id: 2,
+                caption: "Bintang Favoritku ⭐",
+                bgFrom: "#fde68a",
+                bgTo: "#fbcfe8",
+                emoji: "✨",
+                customUrl: PHOTO_LINKS[2] || null
+            },
+            {
+                id: 3,
+                caption: "Gemesnya Irma 🎀",
+                bgFrom: "#fbcfe8",
+                bgTo: "#ddd6fe",
+                emoji: "🧸",
+                customUrl: PHOTO_LINKS[3] || null
+            },
+            {
+                id: 4,
+                caption: "Langit Biru & Kamu 💙",
+                bgFrom: "#bae6fd",
+                bgTo: "#e0f2fe",
+                emoji: "☁️",
+                customUrl: PHOTO_LINKS[4] || null
+            },
+            {
+                id: 5,
+                caption: "Selamanya Bareng 💕",
+                bgFrom: "#fecdd3",
+                bgTo: "#bae6fd",
+                emoji: "💍",
+                customUrl: PHOTO_LINKS[5] || null
+            }
+        ];
+
+        let activePhotoIndex = null;
+
+        function renderPhotoGrid() {
+            const grid = document.getElementById('photo-grid');
+            grid.innerHTML = '';
+
+            photoMemories.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white/90 rounded-2xl p-2.5 shadow-md border-2 border-white relative group cursor-pointer transition-transform duration-200 active:scale-95 animate-pop-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => openPhotoPicker(index);
+
+                // Hiasan pita & bintang di sudut bingkai polaroid
+                const cornerBadge = index % 2 === 0
+                    ? `<span class="absolute -top-2.5 -right-2 text-lg z-10 drop-shadow">🎀</span>`
+                    : `<span class="absolute -top-2.5 -left-2 text-lg z-10 drop-shadow">⭐</span>`;
+
+                // Tampilan gambar (dari link URL, galeri HP, atau placeholder romantis)
+                let imageArea = '';
+                if (item.customUrl) {
+                    imageArea = `
+                        <img src="${item.customUrl}" alt="${item.caption}"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/fbcfe8/db2777?text=Foto+Irma';"
+                            class="w-full h-36 sm:h-40 object-cover rounded-xl shadow-inner" />
+                    `;
+                } else {
+                    imageArea = `
+                        <div class="w-full h-36 sm:h-40 rounded-xl flex flex-col items-center justify-center relative overflow-hidden"
+                            style="background: linear-gradient(135deg, ${item.bgFrom}, ${item.bgTo});">
+                            <span class="text-4xl mb-1 drop-shadow-sm">${item.emoji}</span>
+                            <span class="text-[11px] font-bold text-slate-700/80 bg-white/75 px-2.5 py-0.5 rounded-full">
+                                + Link / Foto
+                            </span>
+                            <span class="absolute bottom-1.5 right-2 text-xs opacity-70">💖</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    ${cornerBadge}
+                    ${imageArea}
+                    <div class="pt-2.5 pb-1 px-1 text-center">
+                        <p class="font-nunito font-extrabold text-xs sm:text-sm text-slate-700 truncate">
+                            ${item.caption}
+                        </p>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openPhotoPicker(index) {
+            playCuteTone("G5", "16n");
+            activePhotoIndex = index;
+            const modal = document.getElementById('photo-modal');
+            const input = document.getElementById('photo-url-input');
+            const title = document.getElementById('photo-modal-title');
+
+            title.textContent = `Foto #${index + 1}: ${photoMemories[index].caption}`;
+            input.value = (photoMemories[index].customUrl && !photoMemories[index].customUrl.startsWith('data:'))
+                ? photoMemories[index].customUrl
+                : '';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photo-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function savePhotoUrl() {
+            if (activePhotoIndex === null) return;
+            const urlVal = document.getElementById('photo-url-input').value.trim();
+            photoMemories[activePhotoIndex].customUrl = urlVal || null;
+            renderPhotoGrid();
+            closePhotoModal();
+            if (urlVal) {
+                spawnBurstParticles(window.innerWidth / 2, window.innerHeight / 2, 22);
+                playCuteTone("C6", "8n");
+            }
+        }
+
+        function triggerGalleryUpload() {
+            closePhotoModal();
+            document.getElementById('photo-uploader').click();
+        }
+
+        function handlePhotoSelected(event) {
+            const file = event.target.files[0];
+            if (!file || activePhotoIndex === null) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                photoMemories[activePhotoIndex].customUrl = e.target.result;
+                renderPhotoGrid();
+                spawnBurstParticles(window.innerWidth / 2, window.innerHeight / 2, 25);
+                playCuteTone("C6", "8n");
+            };
+            reader.readAsDataURL(file);
+            event.target.value = ''; // reset input agar bisa pilih file sama lagi
+        }
+
+        function goToGallery() {
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.remove('hidden');
+            renderPhotoGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetExperience() {
+            noClickCount = 0;
+            heartTapCount = 0;
+            isStormActive = false;
+
+            // Reset UI Halaman 1
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            btnYes.removeAttribute('style');
+            btnYes.className = "px-7 py-3.5 rounded-2xl font-extrabold text-white text-base bg-gradient-to-r from-pink-500 via-rose-400 to-sky-400 shadow-lg shadow-pink-300/50 hover:brightness-105 active:scale-95 flex items-center justify-center gap-2 z-20";
+            btnYes.innerHTML = `<span>Iya, Mau!</span> <span>💖</span>`;
+
+            btnNo.removeAttribute('style');
+            document.getElementById('persuasion-text').textContent = "Jawab jujur dari hati ya cantik~ 🥺✨";
+
+            // Reset UI Halaman 2
+            document.getElementById('big-heart-svg').removeAttribute('style');
+            document.getElementById('heart-glow').removeAttribute('style');
+            document.getElementById('tap-counter-badge').textContent = "0 / 3 Ketukan 💖";
+            [1, 2, 3].forEach(n => {
+                const d = document.getElementById(`dot-${n}`);
+                d.className = "w-4 h-4 rounded-full bg-pink-200 border-2 border-pink-300 transition-all duration-300";
+            });
+
+            // Tampilkan kembali Halaman 1
+            document.getElementById('step-4').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            scheduleStep1NextButton();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
